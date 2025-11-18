@@ -1,0 +1,147 @@
+Langsung ke konten utama
+Google Kelas
+Classroom
+202403 C S-1 Bisnis Digital
+Web Development - Senin
+Tugas 6 JS Kalkulator Website
+Tugas 6 JS Kalkulator Website
+Hermawan Sabo
+•
+9 Nov
+100 poin
+Kerjakan Tugas dibawah ini :
+1. Silahkan isi keterangan kodingan yang tertulis " Jelaskan Kodingan ini apa" ganti dengan bahasa penjelasan anda masing-masing.
+2. Silahkan Modifikasi codingan ini bebas (Wajib : harus ada nama dan NIM di calculatornya. kemudian untuk modifikasi lainya bebas, boleh warna, font, atau menggunakan website boostrap)
+
+Link file yang dimodifikasi saya tautkan dibawah ini.
+File Tugas Program Kalkulator.html
+HTML
+
+Komentar kelas
+Tugas
+Diserahkan
+index.html
+HTML
+
+js.js
+JavaScript
+
+style.css
+CSS
+
+Tugasjsfachrul11.zip
+Arsip terkompresi
+
+Komentar pribadi
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator ya!</title>
+
+    <!-- Jelaskan Kodingan ini apa -->
+    <!-- Baris ini memanggil library Tailwind CSS dari CDN.
+         Tailwind dipakai untuk styling cepat menggunakan class-class utility tanpa harus menulis CSS manual. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Jelaskan Kodingan ini apa -->
+    <!-- Baris ini memuat font "Inter" dari Google Fonts agar tampilan teks lebih modern dan enak dilihat. -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Jelaskan Kodingan ini apa -->
+    <!-- Ini menghubungkan file CSS eksternal bernama style.css untuk tambahan styling khusus yang tidak diatur Tailwind. -->
+    <link href="style.css" rel="stylesheet">
+  
+</head>
+
+<body class="bg-gray-900 text-white min-h-screen flex items-center justify-center p-4">
+    <!-- Jelaskan Kodingan ini apa -->
+    <!-- Tag <body> diatur dengan class Tailwind:
+         - bg-gray-900 → background hitam keabu-abuan
+         - text-white → teks berwarna putih
+         - min-h-screen → tinggi minimal 1 layar penuh
+         - flex + items-center + justify-center → isi ditengah secara horizontal dan vertikal
+         - p-4 → padding 1rem di seluruh sisi -->
+    
+    <div class="w-full max-w-sm bg-gray-800 rounded-2xl shadow-2xl p-6 space-y-4">
+        <!-- Jelaskan Kodingan ini apa -->
+        <!-- Elemen <div> ini adalah wadah utama kalkulator.
+             Dikasih gaya: lebar maksimal kecil (max-w-sm), background abu gelap,
+             sudut membulat, ada bayangan, padding, dan jarak antar elemen (space-y-4). -->
+        
+        <!-- Jelaskan Kodingan ini apa -->
+        <!-- Bagian ini menampilkan gambar status kalkulator (normal, sukses, atau error).
+             Gambar akan berubah otomatis tergantung kondisi kalkulasi di file JS. -->
+        <div>
+            <img id="statusImage" 
+                 src="https://placehold.co/400x100/374151/E5E7EB?text=Kalkulator" 
+                 alt="Status Kalkulator"
+                 class="w-full rounded-lg transition-all duration-300 ease-in-out shadow-inner">
+        </div>
+
+        <!-- Jelaskan Kodingan ini apa -->
+        <!-- Bagian ini adalah tampilan layar kalkulator tempat angka dan hasil muncul.
+             <input> dibuat readonly supaya user gak bisa ngetik manual, hanya lewat tombol. -->
+        <div class="bg-gray-900 rounded-lg p-4 shadow-inner">
+            <input type="text" id="display" 
+                   class="w-full bg-transparent text-right text-5xl font-mono text-white border-0 outline-none p-2" 
+                   readonly 
+                   placeholder="0">
+        </div>
+
+        <!-- Jelaskan Kodingan ini apa -->
+        <!-- Ini wadah untuk semua tombol kalkulator, ditata dalam grid 4 kolom.
+             Grid ini memudahkan posisi tombol biar rapi dan responsif. -->
+        <div class="grid grid-cols-4 gap-3">
+
+            <!-- Jelaskan Kodingan ini apa -->
+            <!-- Baris pertama berisi tombol kontrol:
+                 - C → hapus semua isi (clear)
+                 - DEL → hapus 1 karakter terakhir
+                 - % → persen
+                 - / → bagi -->
+            <button data-value="C" class="btn-calc text-2xl font-bold bg-red-600 hover:bg-red-500 rounded-lg p-5 shadow-md text-white">C</button>
+            <button data-value="DEL" class="btn-calc text-2xl font-bold bg-gray-600 hover:bg-gray-500 rounded-lg p-5 shadow-md text-white">DEL</button>
+            <button data-value="%" class="btn-calc text-2xl font-bold bg-gray-600 hover:bg-gray-500 rounded-lg p-5 shadow-md text-white">%</button>
+            <button data-value="/" class="btn-calc text-2xl font-bold bg-blue-600 hover:bg-blue-500 rounded-lg p-5 shadow-md text-white">/</button>
+
+            <!--  Jelaskan Kodingan ini apa  -->
+            <!-- Baris kedua berisi angka 7–9 dan tombol perkalian (*). -->
+            <button data-value="7" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">7</button>
+            <button data-value="8" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">8</button>
+            <button data-value="9" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">9</button>
+            <button data-value="*" class="btn-calc text-2xl font-bold bg-blue-600 hover:bg-blue-500 rounded-lg p-5 shadow-md text-white">*</button>
+
+            <!--  Jelaskan Kodingan ini apa  -->
+            <!-- Baris ketiga berisi angka 4–6 dan tombol pengurangan (-). -->
+            <button data-value="4" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">4</button>
+            <button data-value="5" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">5</button>
+            <button data-value="6" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">6</button>
+            <button data-value="-" class="btn-calc text-2xl font-bold bg-blue-600 hover:bg-blue-500 rounded-lg p-5 shadow-md text-white">-</button>
+
+            <!--  Jelaskan Kodingan ini apa  -->
+            <!-- Baris keempat berisi angka 1–3 dan tombol penjumlahan (+). -->
+            <button data-value="1" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">1</button>
+            <button data-value="2" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">2</button>
+            <button data-value="3" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">3</button>
+            <button data-value="+" class="btn-calc text-2xl font-bold bg-blue-600 hover:bg-blue-500 rounded-lg p-5 shadow-md text-white">+</button>
+
+            <!--  Jelaskan Kodingan ini apa  -->
+            <!-- Baris terakhir: 
+                 - Tombol "0" (span dua kolom biar lebih lebar)
+                 - Tombol titik (.)
+                 - Tombol "=" untuk menghitung hasil -->
+            <button data-value="0" class="btn-calc col-span-2 text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">0</button>
+            <button data-value="." class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">.</button>
+            <button data-value="=" class="btn-calc text-2xl font-bold bg-green-600 hover:bg-green-500 rounded-lg p-5 shadow-md text-white">=</button>
+        </div>
+    </div>
+
+    <!-- Jelaskan Kodingan ini apa -->
+    <!-- Tag <script> ini menghubungkan file JavaScript eksternal (js.js) 
+         yang berisi seluruh logika kalkulator seperti perhitungan, event tombol, dan pergantian gambar status. -->
+    <script src="js.js"></script>
+
+</body>
+</html>
